@@ -10,11 +10,11 @@ A beginner poker companion that watches the table and tells you what to do. One 
 
 My roommates play poker almost every night. I just watched.
 
-Eventually I wanted to join in, but I had zero idea how to play — what's a good hand, when to fold, what any of it means. Learning poker properly felt like a lot of work for a game that happens on a Tuesday night.
+Eventually I wanted to join in, but I had zero idea how to play what's a good hand, when to fold, what any of it means. Learning poker properly felt like a lot of work for a game that happens on a Tuesday night.
 
 So instead, I built this.
 
-Poker Sidekick reads the table — your cards, the board, what everyone else is doing — and just tells you what to do. No poker knowledge required.
+Poker Sidekick reads the table, your cards, the board, what everyone else is doing and just tells you what to do. No poker knowledge required.
 
 Is it the most efficient way to learn poker? Absolutely not. Did it work? I'm still at the table. That's good enough for me.
 
@@ -23,7 +23,7 @@ Is it the most efficient way to learn poker? Absolutely not. Did it work? I'm st
 ## What it does
 
 - Evaluates your hand at every street (preflop through river)
-- Adjusts for your table position — button plays differently to early position
+- Adjusts for your table position, button plays differently to early position
 - Tracks what each opponent did (fold / check / call / raise + amount)
 - Auto-derives the bet you need to call from opponent actions
 - Adjusts hand strength for multi-way pots
@@ -108,7 +108,7 @@ src/
 
 ## Limitations
 
-- Heuristics only — not GTO, not mathematically precise
+- Heuristics only, not GTO, not mathematically precise
 - No hand history or session tracking
 - No bluff detection or reads
 - No push/fold charts for short stacks
