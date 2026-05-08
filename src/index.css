@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Custom keyframes
+   ------------------------------------------------------------------ */
+@keyframes card-pop {
+  0%   { transform: scale(0.55) rotate(-6deg); opacity: 0; }
+  70%  { transform: scale(1.08) rotate(1deg);  opacity: 1; }
+  100% { transform: scale(1)    rotate(0deg);  opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-card-pop  { animation: card-pop  0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275) both; }
+.animate-slide-up  { animation: slide-up  0.25s ease-out both; }
+.animate-fade-in   { animation: fade-in   0.2s  ease-out both; }
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  body {
+    @apply bg-felt-dark text-white min-h-screen;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Component utilities
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Card chip button used in CardPicker grid */
+  .card-btn {
+    @apply w-9 h-12 sm:w-10 sm:h-14 rounded-md border-2 border-gray-600
+           flex flex-col items-center justify-center
+           font-bold cursor-pointer select-none
+           transition-all duration-150 shrink-0;
+  }
+  .card-btn:hover:not(:disabled) {
+    @apply border-white -translate-y-0.5 shadow-lg;
+  }
+  .card-btn.selected {
+    @apply border-yellow-400 ring-2 ring-yellow-400 bg-yellow-400/10;
+  }
+  .card-btn.disabled-card {
+    @apply opacity-25 cursor-not-allowed;
+  }
+
+  /* Full-width step container — narrow on mobile, capped on wider screens */
+  .step-card {
+    @apply bg-felt rounded-2xl p-4 sm:p-6 shadow-2xl w-full max-w-lg mx-auto;
+  }
+
+  /* Section heading inside a step */
+  .step-title {
+    @apply text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-yellow-400 tracking-wide;
+  }
+
+  /* Generic input field */
+  .field-input {
+    @apply w-full bg-felt-dark border border-gray-600 rounded-lg px-4 py-2
+           text-white placeholder-gray-500
+           focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400/40;
+  }
+
+  /* Primary action button */
+  .btn-primary {
+    @apply bg-yellow-500 hover:bg-yellow-400 active:bg-yellow-300 text-black font-bold
+           py-2 px-6 rounded-xl transition-colors duration-150 touch-manipulation;
+  }
+  .btn-primary:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-gray-700 hover:bg-gray-600 active:bg-gray-500 text-white font-semibold
+           py-2 px-6 rounded-xl transition-colors duration-150 touch-manipulation;
+  }
+}
